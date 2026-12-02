@@ -3105,7 +3105,14 @@ if (clubPageHeading) {
   clubPageHeading.textContent = (team.name || "Unknown club") + ".";
 }
 const crest = team.crest || "";
+     
+const seasonYear = Number(data.season);
 
+const seasonLabel =
+  Number.isInteger(seasonYear) && seasonYear >= 1900
+    ? `${seasonYear}–${String(seasonYear + 1).slice(-2)}`
+    : "Season unavailable";
+     
 const stats = [
   ["League position", club.position],
   ["Points", club.points],
@@ -3123,7 +3130,7 @@ container.innerHTML = `
 
     
    <div class="card-label">
-     ${escapeHTML(teamCompetitionName.toUpperCase())} · 2026–27
+     ${escapeHTML(teamCompetitionName.toUpperCase())} · ${escapeHTML(seasonLabel)}
    </div>
 
 
