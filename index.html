@@ -2978,7 +2978,7 @@ function teamPage() {
   return pagehead(
     "Team profile.",
     "Ballon en Bois · Club profiles",
-    "Detailed team information will be available soon."
+    "Club overview, season performance, results and fixtures."
   ) + `
     <section class="section wrap" style="padding-top:0">
      <div id="team-profile-content">
@@ -2988,13 +2988,12 @@ function teamPage() {
         </div>
 
         <h2 class="card-title">
-          Team profile coming soon
+          Loading club profile...
         </h2>
 
         <p class="card-text">
-          We are preparing dedicated club pages.
-          Results, statistics, squad information and
-          other details may be added in a future update.
+          Retrieving club information and season statistics.
+          Please wait.
         </p>
         
       <a class="btn" href="#/standings"
@@ -3100,7 +3099,11 @@ const team = club.team || {};
 const teamName = escapeHTML(
   team.name || "Unknown club"
 );
+const clubPageHeading = document.querySelector(".pagehead h1");
 
+if (clubPageHeading) {
+  clubPageHeading.textContent = (team.name || "Unknown club") + ".";
+}
 const crest = team.crest || "";
 
 const stats = [
