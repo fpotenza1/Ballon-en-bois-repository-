@@ -2474,8 +2474,10 @@ function initializeFootballPage() {
   );
 
   if (!selector) return;
-
-  selector.addEventListener("change", event => {
+   
+   selector.value = footballCompetition;
+  
+   selector.addEventListener("change", event => {
     footballCompetition = event.target.value;
     footballSeason = null;
     footballMatchday = null;
@@ -3035,7 +3037,13 @@ const teamCompetition =
   supportedCompetitions.includes(requestedCompetition)
     ? requestedCompetition
     : "PL";
-
+   if (footballCompetition !== teamCompetition) {
+     footballCompetition = teamCompetition;
+     footballSeason = null;
+     footballMatchday = null;
+     footballSeasons = [];
+     footballUpdatedAt = null;
+   }
 const competitionNames = {
   PL: "Premier League",
   PD: "La Liga",
