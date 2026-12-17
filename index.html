@@ -3044,7 +3044,12 @@ const teamCompetition =
      footballSeasons = [];
      footballUpdatedAt = null;
    }
-const competitionNames = {
+
+  if (standingsCompetition !== teamCompetition) {
+  standingsCompetition = teamCompetition;
+  standingsSeason = null;
+  } 
+  const competitionNames = {
   PL: "Premier League",
   PD: "La Liga",
   SA: "Serie A",
